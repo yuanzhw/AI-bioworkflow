@@ -295,6 +295,14 @@ R3C-1 已完成 [Hybrid Reciprocal-Rank Fusion Backend](./r3c-hybrid-rrf-backend
 因此 R3C-1 只建立可复现、可审计的 fusion 实验面。`lexical_v1` 继续作为默认；固定真实
 模型的 lexical/vector/hybrid 三方 artifact 与 promotion review 属于 R3C-2。
 
+## R3C-2 Outcome
+
+[三方评估报告](./r3c-retrieval-promotion-review.md) 已记录固定模型的 64-query 结果、逐查询
+退化与全部晋升门槛。`hybrid_v1` 将 Recipe Recall@1 从 `0.8571` 提升至 `0.9286`，并保持
+Planner Context Tool Recall / Role Coverage 均为 `1.0000`，但五条 supported query 丢失
+了 Lexical top-8 已召回的显式指定工具，未通过门槛 4。因此不晋升 `hybrid_v1`；
+`lexical_v1` 继续作为默认，`vector_v1` 与 `hybrid_v1` 保留为显式实验后端。
+
 ## Contract Boundaries
 
 - LLM 不直接生成 WDL。
