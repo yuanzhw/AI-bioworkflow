@@ -628,13 +628,13 @@ R2 query set 和 baseline 已完成。后续 R3 PR 顺序由
      per-query 对比；Recipe Recall@1 从 `0.8571` 提升到 `0.9643`，但 Tool Recall@8、
      Role Coverage 和显式工具 query 存在局部退化。
 
-4. **R3C Hybrid scoring（进行中）**
+4. **R3C Hybrid scoring（评估已完成，未晋升）**
    - **R3C-1（已完成）**：`hybrid_v1` 使用固定 `k = 60` 的 reciprocal-rank fusion，
      在完整 approved Catalog pool 上融合 lexical/vector rank，保留 lexical explanation、
      Catalog metadata、component rank/score/contribution 与 fallback provenance。
-   - **R3C-2（下一步）**：用固定真实模型对 lexical、vector、hybrid 生成完整三方 artifact，
-     按 promotion gates 验证 fusion 能否保留 lexical exact-match 优势并吸收 vector 的
-     recipe/family ranking 收益；`lexical_v1` 在通过前继续作为默认。
+   - **R3C-2（已完成）**：[三方评估](./r3c-retrieval-promotion-review.md) 显示 Hybrid 改善了
+     recipe/family 排序，但没有保住五条查询中的显式工具命中，未通过 promotion gate 4。
+     保持 `lexical_v1` 为默认，`hybrid_v1` 为显式实验后端。
 
 ## Verification
 

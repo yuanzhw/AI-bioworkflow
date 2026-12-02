@@ -131,9 +131,9 @@ uv run python scripts/prepare_embedding_model.py `
 ```
 
 R3C-1 mandatory tests 注入 deterministic fake provider，不访问模型仓库，也不把 fake
-ranking 当作质量证据。R3C-2 将使用固定真实模型重新运行 64-query fixture，对照 lexical、
-vector 和 hybrid 的 aggregate、family、confusion、显式工具 query 与全部 per-query
-regressions，再依据 promotion gates 给出结论。
+ranking 当作质量证据。R3C-2 的固定真实模型三方评估见
+[晋升评估报告](./r3c-retrieval-promotion-review.md)：`hybrid_v1` 因显式候选退化保持为
+实验后端，默认仍为 `lexical_v1`。
 
 ## Definition Of Done
 
