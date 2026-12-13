@@ -3087,6 +3087,21 @@ ranked metrics 和 Planner context interpretation 使用不同语义。
 - Query fixture loader 对格式错误的 entry 返回清晰错误，而不是泄漏底层
   `AttributeError`。
 
+## `tests/test_explicit_tool_retention.py`
+
+该文件验证门槛 4 中显式工具部分的[离线候选比较](./retrieval-explicit-tool-evaluation.md)，
+无需 embedding 模型或网络：
+
+- 固定 top-K 下替换一个已命中的指定工具，即使总体命中数不变，也按 ID 和原始排名
+  记录退化；重新排列查询仍按 ID 对齐，同一工具多版本取最早名次。
+- Tool fallback 和 Planner 扩充候选不算直接命中；recipe fallback 不遮蔽 tool 分支。
+- 否定项保留排名但不当作正向目标，歧义项不自动添加目标；无 baseline 命中返回
+  `not_evaluated`。
+- 拒绝不一致的 cutoff、query ID、文本和 fallback 标记，以及缺失、重复、冲突或过时的
+  标签；CLI 区分通过、退化和错误退出码，并保持 JSON stdout/错误 stderr。
+- 原 64 条查询保持独立，工具标注覆盖其中 32 条；另有 8 条独立中英文留出查询。
+  两组均可用默认 lexical evaluator 离线运行，标注的 tool ID 属于正式 Catalog。
+
 ## `tests/test_catalog_service.py`
 
 该文件验证 W0 catalog 查询服务。服务层返回 JSON-ready 的 recipe/tool 记录，供 FastAPI 的 catalog 查询端点复用。

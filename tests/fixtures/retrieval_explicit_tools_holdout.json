@@ -1,0 +1,82 @@
+[
+  {
+    "id": "holdout_chipseq_bowtie_alias_en",
+    "query": "For paired-end ChIP-seq, use Bowtie 2 for alignment. I want narrow peaks and a workflow QC report.",
+    "supported": true,
+    "workflow_family": "chipseq",
+    "expected_recipe": "chipseq_peak_calling",
+    "expected_tools": ["bowtie2", "macs2", "multiqc"],
+    "explicit_tools": ["bowtie2"],
+    "notes": "The report and peaks imply tools; only Bowtie 2 is named."
+  },
+  {
+    "id": "holdout_rnaseq_salmon_index_alias_cn",
+    "query": "\u8fd9\u6b21\u53ea\u505a RNA-seq \u53c2\u8003\u51c6\u5907\uff1a\u8bf7\u6784\u5efa Salmon index\uff0c\u4e0d\u8dd1\u8f6c\u5f55\u672c\u5b9a\u91cf\u3002",
+    "supported": true,
+    "workflow_family": "bulk_rnaseq",
+    "expected_recipe": "rnaseq_reference_preparation",
+    "expected_tools": ["salmon_index"],
+    "explicit_tools": ["salmon_index"],
+    "notes": "Index construction resolves to salmon_index, not the salmon quantification entry."
+  },
+  {
+    "id": "holdout_scrnaseq_negation_en",
+    "query": "I don't want DESeq2 here. Use Scanpy to cluster my single-cell count matrix and return the cluster markers.",
+    "supported": true,
+    "workflow_family": "scrnaseq",
+    "expected_recipe": "scrnaseq_qc_clustering",
+    "expected_tools": ["scanpy_qc_clustering"],
+    "explicit_tools": ["scanpy_qc_clustering"],
+    "negated_tools": ["deseq2"]
+  },
+  {
+    "id": "holdout_rnaseq_negation_cn",
+    "query": "bulk RNA-seq \u5dee\u5f02\u8868\u8fbe\u8bf7\u7528 limma voom\uff0c\u4e0d\u8981\u7528 edgeR \u6216 DESeq2\u3002",
+    "supported": true,
+    "workflow_family": "bulk_rnaseq",
+    "expected_recipe": "rnaseq_differential_expression",
+    "expected_tools": ["limma_voom"],
+    "explicit_tools": ["limma_voom"],
+    "negated_tools": ["edger", "deseq2"]
+  },
+  {
+    "id": "holdout_rnaseq_input_provenance_en",
+    "query": "My reads are already quantified by Salmon. For a bulk RNA-seq plan, use tximport on those existing outputs and report differential expression.",
+    "supported": true,
+    "workflow_family": "bulk_rnaseq",
+    "expected_recipe": "rnaseq_differential_expression",
+    "expected_tools": ["tximport"],
+    "explicit_tools": ["tximport"],
+    "notes": "Salmon describes the inputs rather than a tool to run."
+  },
+  {
+    "id": "holdout_rnaseq_ambiguous_salmon_en",
+    "query": "Prepare a plan for bulk RNA-seq differential expression with a QC summary. Salmon came up in discussion, but we haven't chosen a quantification method.",
+    "supported": true,
+    "workflow_family": "bulk_rnaseq",
+    "expected_recipe": "rnaseq_differential_expression",
+    "expected_tools": ["multiqc"],
+    "explicit_tools": [],
+    "notes": "A tentative mention does not select either Salmon Catalog entry."
+  },
+  {
+    "id": "holdout_variant_subcommand_en",
+    "query": "Use bcftools filter for the hard-filtering step of a germline short-variant plan; don't use MACS2.",
+    "supported": true,
+    "workflow_family": "variant_calling",
+    "expected_recipe": "germline_short_variant_calling",
+    "expected_tools": ["bcftools_filter"],
+    "explicit_tools": ["bcftools_filter"],
+    "negated_tools": ["macs2"],
+    "notes": "The named subcommand selects the filter entry, not the calling entry."
+  },
+  {
+    "id": "holdout_chipseq_named_pair_cn",
+    "query": "\u8bf7\u5728 ChIP-seq \u5206\u6790\u8ba1\u5212\u4e2d\u4f7f\u7528 Samtools \u548c MultiQC\uff0c\u8fde\u540c\u6bd4\u5bf9\u548c\u7a84\u5cf0\u68c0\u6d4b\u4e00\u8d77\u89c4\u5212\u3002",
+    "supported": true,
+    "workflow_family": "chipseq",
+    "expected_recipe": "chipseq_peak_calling",
+    "expected_tools": ["bowtie2", "samtools", "macs2", "multiqc"],
+    "explicit_tools": ["samtools", "multiqc"]
+  }
+]
