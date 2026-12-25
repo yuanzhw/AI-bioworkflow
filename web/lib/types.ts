@@ -51,6 +51,32 @@ export type Runtime = {
   cpu?: number | null;
   memory?: string | null;
   disks?: string | null;
+  [key: string]: JsonValue | undefined;
+};
+
+export type ToolInput = {
+  type: string;
+  required: boolean;
+  description?: string | null;
+};
+
+export type ToolParamType = "Boolean" | "Float" | "Int" | "String";
+
+export type ToolParam = {
+  type: ToolParamType;
+  required: boolean;
+  default?: JsonValue;
+  min?: number | null;
+  max?: number | null;
+  choices?: JsonValue[] | null;
+  description?: string | null;
+};
+
+export type ToolOutput = {
+  type: string;
+  value: string;
+  description?: string | null;
+  tags: string[];
 };
 
 export type Tool = {
@@ -59,6 +85,9 @@ export type Tool = {
   versions: string[];
   aliases: string[];
   description: string;
+  inputs: Record<string, ToolInput>;
+  params: Record<string, ToolParam>;
+  outputs: Record<string, ToolOutput>;
   runtime: Runtime;
   trust_status: TrustStatus;
   execution_verification: ExecutionVerification;

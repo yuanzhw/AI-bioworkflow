@@ -6352,6 +6352,73 @@ npm run test:graph
 - graph metadata 中无法直接转成表达式文本的 object fallback 保持 deterministic。
 - 该行为只影响节点详情/审计字符串，不改变 Workflow IR，也不参与 Analyzer 或 Renderer。
 
+## `web/tests/catalog-page.test.mjs`
+
+该文件验证 `/catalog` 页面把 `/api/recipes` 与 `/api/tools` 记录映射为展示行的纯数据逻辑。测试通过 `tsx --test` 调用 Node 内置 test runner，并直接加载 `web/lib/catalog.ts`，不启动 Next.js，也不访问后端 API。
+
+运行方式：
+
+```powershell
+cd web
+npm run test:catalog-page
+```
+
+### `maps recipe inputs without inventing missing descriptions`
+
+输入：RNA-seq recipe 的 `required_inputs`，其中 `tx2gene` 没有 `description`。
+
+期望输出：每项映射为 `name`、`type`、`description`；缺失描述保留为 `null`，不补空字符串或推断内容。
+
+覆盖点：Catalog 页面原样展示 API 返回的 recipe required inputs。
+
+### `maps recipe steps, allowed tools and scatter structure as declared`
+
+输入：包含 scatter 步骤、非 scatter 步骤和 optional 步骤的 recipe。
+
+期望输出：步骤保留 `id`、`role`、`optional`、`scatter` 与 `allowed_tools`；未声明 scatter 的步骤为 `null`；修改映射结果的 allowed tools 数组不影响原始 recipe。
+
+覆盖点：页面展示 recipe steps、scatter 结构和 allowed tools，但不推断或改写 Catalog 定义。
+
+### `maps tool inputs, params and outputs without substituting schema fields`
+
+输入：`fastp` tool 记录，包含必填/可选 inputs、带 default/min/max/choices 的 params、布尔与空字符串 default、显式空 choices，以及带 tags 的 outputs。
+
+期望输出：inputs、params、outputs 分别映射为行；`required` 原样传递；`default` 保留 `4`、`false`、空字符串等 falsy 值；min/max 转为展示字符串；choices 逗号连接，显式空 choices 显示为 `[]`；缺失描述为 `null`。
+
+覆盖点：页面展示 tool schemas，不在 Web 层补全或替换缺省字段。
+
+### `maps empty tool schema maps to empty row lists`
+
+输入：`inputs`、`params`、`outputs` 均为空对象。
+
+期望输出：三个映射结果都是空数组。
+
+覆盖点：空 schema 展示为空状态，不伪造字段。
+
+### `maps runtime references and resources without inventing a container image`
+
+输入：带 `runtime.docker`、cpu、memory 和额外 runtime 字段的 fastp；空 runtime；以及 cpu 为 0、带 disks 的 runtime。
+
+期望输出：`docker` 原样返回，缺失时为 `null`；resources 依次展示 cpu/memory/disks 及额外字段；cpu 为 0 时仍保留；不推断或替换 container image。
+
+覆盖点：页面展示 Catalog runtime reference，不静默替换容器来源。
+
+### `detects an empty catalog only when both API lists have no records`
+
+输入：空 recipes/tools、任一列表非空，以及缺失响应。
+
+期望输出：仅当两个列表都没有记录时判定为空。
+
+覆盖点：页面区分 Catalog 空状态与正常内容。
+
+### `formats JSON display values without dropping falsy values`
+
+输入：字符串、`0`、`false`、`null` 和数组。
+
+期望输出：字符串不加引号，其余值使用 JSON 表示，falsy 值不被丢弃。
+
+覆盖点：tool param default/choices 的展示不会把 `0`、`false` 或空字符串误判为缺失。
+
 ## `web/tests/catalog-retrieval.test.mjs`
 
 该文件验证前端 Catalog Retrieval 展示所依赖的纯数据 helper。测试通过
@@ -6478,6 +6545,7 @@ aggregate fallback 时仍强制要求 component provenance。
 - Approved Catalog Retriever 的词法召回、CJK tokenization、fallback 原因和 JSON-ready 输出契约。
 - 自然语言 run 对 catalog retrieval artifact 的持久化、snapshot 暴露和 SSE 事件回放顺序。
 - 前端 Catalog Retrieval 摘要对 top recipe/tools、execution verification、历史 artifact、matched terms 和 score 格式的处理。
+- 前端 Catalog 页面对 `/api/recipes` 与 `/api/tools` 返回记录的 required inputs、steps、scatter、allowed tools、tool inputs/params/outputs、runtime reference 和 execution verification 数据映射。
 - Analyzer 对引用、optional input、scatter output 类型提升的处理。
 - Renderer 对 call、scatter、array flatten、workflow output 和 task 的 WDL 渲染。
 - Deterministic repairer 对 call 顺序和 output 字面量的安全修复。
