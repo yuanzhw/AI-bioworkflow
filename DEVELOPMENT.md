@@ -603,6 +603,7 @@ W0-W5 是求职展示的最小可发布范围；W6 继续补齐在线部署、�
 - Catalog Retrieval summary 展示 top recipe、top tools、`score`、`matched_terms`、`matched_fields`、`trust_status` 和 fallback 状态。
 - `/runs` 历史列表读取持久化 run 摘要，展示状态、请求摘要、诊断计数和时间戳。
 - `/runs/[runId]` 详情页支持刷新后回放 request、events、artifacts、diagnostics 和 Workflow IR DAG。
+- `/catalog` 页面读取 `/api/recipes` 和 `/api/tools`，展示 recipe required inputs、steps、scatter、allowed tools，以及 tool inputs、params、outputs、`runtime.docker`、`trust_status` 和 execution verification。
 - Workflow DAG 基于 Workflow IR 生成 React Flow 图，支持 workflow inputs、call nodes、scatter groups、outputs 和节点详情。
 - 失败 run 摘要能够展示失败状态、diagnostics 和已保存的部分 artifacts。
 
@@ -615,7 +616,6 @@ W0-W5 是求职展示的最小可发布范围；W6 继续补齐在线部署、�
 
 W6 之后，前端不再规划新的独立 W7/W8 产品阶段。后续只作为 backend / Agent 能力的展示承接面，候选增量包括：
 
-- **Real Catalog Browser**：Catalog 页面读取 `/api/recipes` 和 `/api/tools`，展示 recipe required inputs、steps、scatter、allowed tools，以及 tool inputs、params、outputs、`runtime.docker` 和 `trust_status`。
 - **Retrieval Evaluation Summary**：当 retrieval evaluation 建立后，前端可展示 lexical、vector、hybrid retriever 的指标摘要；指标应来自 eval artifact 或版本化结果，不在前端重新计算。
 - **Agent Artifact Display**：Bioinfo Reviewer warnings、Resource Agent suggestions、Reviewer Repair request / patch / rejection / applied summary 等能力落地后，以结构化 artifact 形式进入 UI；前端不展示未脱敏 raw model output，也不改变 Plan、IR 或 WDL。
 

@@ -200,6 +200,9 @@ jobs:
       - name: Lint Web application
         run: npm run lint
 
+      - name: Test Catalog page data mapping
+        run: npm run test:catalog-page
+
       - name: Test Catalog retrieval UI
         run: npm run test:catalog-retrieval
 

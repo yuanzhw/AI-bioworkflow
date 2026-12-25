@@ -108,6 +108,7 @@ Run the Web checks from `web/`:
 ```powershell
 npm ci
 npm run lint
+npm run test:catalog-page
 npm run test:catalog-retrieval
 npm run test:graph
 npm run build
